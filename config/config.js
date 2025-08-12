@@ -1,17 +1,9 @@
-const {Pool}=require('pg');
+require('env2')('.env');
 
-require('env2')('config.env');
+const database = {name:process.env.DB_NAME || 'default_db'};
 
-if(!process.env.DB_URL) throw new Error('No DataBase URL');
-
-const params = new URL(process.env.DB_URL);
-
-const options={
-    host:params.hostname , 
-    port:params.port,
-    database:params.pathname.split('/')[1],
-    user:params.username,
-    password:params.password
-};
-
-module.exports = new Pool(options);
+module.exports={
+    database , 
+    port:process.env.PORT || 5000 , 
+    host:process.env.HOST || 'localhost'
+}

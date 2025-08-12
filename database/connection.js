@@ -1,14 +1,16 @@
+const { Pool } = require("pg");
+require('env2')('.env');
 
-const {readFileSync} = require('fs');
+if(!process.env.DB_URL) throw new Error('No DataBase URL');
 
-const {join} = require('path');
-const connection = require('../config/config');
+const params = new URL(process.env.DB_URL);
 
-const sql = readFileSync(join(__dirname,"build.sql"));
+const options={
+    host:params.hostname , 
+    port:params.port,
+    database:params.pathname.split('/')[1],
+    user:params.username,
+    password:params.password
+};
 
-
-connection.query(sql).then(() => {
-    console.log("build created successfully");
-}).catch((err) => {
-    console.error('failed to build ',err.stack);
-});
+module.exports = new Pool(options);

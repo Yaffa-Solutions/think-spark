@@ -1,10 +1,12 @@
 {
   "name": "think-spark",
   "version": "1.0.0",
-  "description": "��#\u0000 \u0000t\u0000h\u0000i\u0000n\u0000k\u0000-\u0000s\u0000p\u0000a\u0000r\u0000k\u0000\r\u0000 \u0000",
+  "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "db:migrate":"node database/migrations/create_database.js",
+    "start": "nodemon index.js"
   },
   "repository": {
     "type": "git",
@@ -26,6 +28,7 @@
   },
   "dependencies": {
     "env2": "^2.2.2",
+    "express": "^5.1.0",
     "pg": "^8.16.3"
   }
 }
