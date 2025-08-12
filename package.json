@@ -1,0 +1,27 @@
+{
+  "name": "think-spark",
+  "version": "1.0.0",
+  "description": "��#\u0000 \u0000t\u0000h\u0000i\u0000n\u0000k\u0000-\u0000s\u0000p\u0000a\u0000r\u0000k\u0000\r\u0000 \u0000",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yaffa-Solutions/think-spark.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Yaffa-Solutions/think-spark/issues"
+  },
+  "homepage": "https://github.com/Yaffa-Solutions/think-spark#readme",
+  "devDependencies": {
+    "eslint": "^9.33.0",
+    "jest": "^30.0.5",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.1.4"
+  }
+}
