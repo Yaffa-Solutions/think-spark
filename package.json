@@ -4,7 +4,15 @@
   "description": "��#\u0000 \u0000t\u0000h\u0000i\u0000n\u0000k\u0000-\u0000s\u0000p\u0000a\u0000r\u0000k\u0000\r\u0000 \u0000",
   "main": "index.js",
   "scripts": {
+<<<<<<< Updated upstream
     "test": "jest"
+=======
+    "test": "jest",
+    "test:prod": "cross-env NODE_ENV=test  jest",
+    "db:migrate": "node database/migrations/create_database.js",
+    "db:seedData": "node database/migrations/seed_data.js",
+    "start": "nodemon index.js"
+>>>>>>> Stashed changes
   },
   "repository": {
     "type": "git",
@@ -19,6 +27,7 @@
   },
   "homepage": "https://github.com/Yaffa-Solutions/think-spark#readme",
   "devDependencies": {
+    "cross-env": "^10.0.0",
     "eslint": "^9.33.0",
     "jest": "^30.0.5",
     "nodemon": "^3.1.10",
