@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "jest",
-    "db:migrate":"node database/migrations/create_database.js",
+    "test:prod": "cross-env NODE_ENV=test  jest",
+    "db:migrate": "node database/migrations/create_database.js",
+    "db:seedData": "node database/migrations/seed_data.js",
     "start": "nodemon index.js"
   },
   "repository": {
@@ -21,6 +23,7 @@
   },
   "homepage": "https://github.com/Yaffa-Solutions/think-spark#readme",
   "devDependencies": {
+    "cross-env": "^10.0.0",
     "eslint": "^9.33.0",
     "jest": "^30.0.5",
     "nodemon": "^3.1.10",
