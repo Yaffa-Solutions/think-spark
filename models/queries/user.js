@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 const dbConnection = require('../../database/connection');
 
 const insertUser = (username, password, first_name, last_name, birth_date) => {
@@ -17,4 +15,4 @@ const getUser = (username, password) => {
 };
 
 module.exports = { insertUser, getUser };
->>>>>>> Stashed changes
+

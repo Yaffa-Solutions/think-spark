@@ -1,5 +1,4 @@
-<<<<<<< Updated upstream
-=======
+
 const express = require('express');
 const router = express.Router();
 
@@ -12,4 +11,4 @@ router.post('/getUser', userControllers.userLogin);
 
 
 module.exports = router;
->>>>>>> Stashed changes
+

@@ -1,5 +1,4 @@
-<<<<<<< Updated upstream
-=======
+
 const { insertUser, getUser } = require("../../models/queries/user");
 
 
@@ -60,4 +59,4 @@ const userLogin = (req, res) => {
 
 
 module.exports = { postUser,  userLogin  };
->>>>>>> Stashed changes
+

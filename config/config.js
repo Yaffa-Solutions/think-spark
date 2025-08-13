@@ -1,5 +1,4 @@
-<<<<<<< Updated upstream
-=======
+
 require('env2')(process.env.NODE_ENV === 'production'
     ? '.env.prod'
     : process.env.NODE_ENV === 'test'
@@ -23,4 +22,4 @@ module.exports = {
     rejectUnauthorized: false
   }
 };
->>>>>>> Stashed changes
+

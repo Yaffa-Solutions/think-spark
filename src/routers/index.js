@@ -1,5 +1,4 @@
-<<<<<<< Updated upstream
-=======
+
 const express = require('express');
 
 const router = express.Router();
@@ -10,4 +9,4 @@ router.use('/', userRoutes);
 router.use('/note',noteRoutes);
 
 module.exports = router;
->>>>>>> Stashed changes
+

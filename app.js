@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 
 const express = require('express');
 const { join } = require('path'); 
@@ -14,4 +12,4 @@ app.set("port",process.env.PORT||5000);
 app.use('/', routes);
 
 module.exports = app;
->>>>>>> Stashed changes
+
