@@ -1,6 +1,8 @@
-const { Pool } = require("pg");
+const { Pool } = require('pg');
 require('env2')('.env');
 
-const options = require('../config/config');
+const { app } = require('../config/config');
 
-module.exports = new Pool(options);
+module.exports = new Pool({
+  connectionString: app.database,
+});

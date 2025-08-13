@@ -1,23 +1,20 @@
-require('env2')(process.env.NODE_ENV === 'production'
-    ? '.env.prod'
-    : process.env.NODE_ENV === 'test'
-      ? '.env.test'
-      : '.env'
-);
-console.log('process.env.NODE_ENV raw:', process.env.NODE_ENV);
-console.log('Connecting to:', process.env.DB_URL);
+require('env2')('.env');
+const app = {};
 
-if (!process.env.DB_URL) throw new Error('No DataBase URL');
+const NODE_ENV = process.env.NODE_ENV || 'development';
+let DB_URL = '';
 
-const database = new URL(process.env.DB_URL);
+if (NODE_ENV === 'development') {
+  DB_URL = process.env.DEV_DB_URL;
+} else if (NODE_ENV === 'test') {
+  DB_URL = process.env.TEST_DB_URL;
+} else if (NODE_ENV === 'production') {
+  DB_URL = process.env.PROD_DB_URL;
+} else {
+  throw new Error('No DataBase URL');
+}
 
+app.port = process.env.PORT || 3000;
+app.database = DB_URL || 'like this';
 
-module.exports = {
-  host: database.hostname,
-  port: database.port,
-  database: database.pathname.split('/')[1],
-  user: database.username,
-  password: database.password,
-  geminiApiKey: process.env.GEMINI_API_KEY,
-};
-
+module.exports = { app };

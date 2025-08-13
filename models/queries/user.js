@@ -1,6 +1,12 @@
 const dbConnection = require('../../database/connection');
 
-const insertUser = (username, password, first_name, last_name, birth_date) => {
+const insertUser = ({
+  username,
+  password,
+  first_name,
+  last_name,
+  birth_date,
+}) => {
   return dbConnection.query(
     `insert into users (username,password ,first_name , last_name , birth_date) values($1,$2,$3,$4,$5) returning*`,
     [username, password, first_name, last_name, birth_date]
