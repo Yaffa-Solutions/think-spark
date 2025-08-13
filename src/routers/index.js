@@ -1,4 +1,3 @@
-
 const express = require('express');
 
 const router = express.Router();
@@ -8,5 +7,10 @@ const noteRoutes=require('../routers/note');
 router.use('/', userRoutes);
 router.use('/note',noteRoutes);
 
-module.exports = router;
 
+router.get('/',(req, res)=>{
+  res.send('Welcome to Think Spark Home Page');
+
+});
+
+module.exports = router;

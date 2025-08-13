@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 BEGIN;
 
 DROP TABLE IF EXISTS notes CASCADE;
@@ -7,12 +5,11 @@ DROP TABLE IF EXISTS topics CASCADE;
 DROP TABLE IF EXISTS users CASCADE;
 DROP TABLE IF EXISTS skills CASCADE;
 DROP TABLE IF EXISTS skills_users CASCADE;
-
 DROP TYPE IF EXISTS Content_Types CASCADE;
 
 CREATE TYPE Content_Types AS ENUM ('normal', 'need_clarification');
 
-CREATE TABLE users(
+CREATE TABLE  users(
     id SERIAL PRIMARY KEY, 
     username VARCHAR(70) NOT NULL UNIQUE,
     password VARCHAR(50) NOT NULL,
@@ -20,6 +17,7 @@ CREATE TABLE users(
     last_name VARCHAR(30),
     birth_date DATE
 );
+
 
 CREATE TABLE  topics (
     id SERIAL PRIMARY KEY, 
@@ -32,7 +30,8 @@ CREATE TABLE  topics (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE  notes(
+
+CREATE TABLE notes(
     id SERIAL PRIMARY KEY, 
     topic_id INTEGER REFERENCES topics(id) ON DELETE CASCADE,
     title VARCHAR(100), 
@@ -43,6 +42,7 @@ CREATE TABLE  notes(
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), 
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
 
 CREATE TABLE  skills(
     id SERIAL PRIMARY KEY, 
@@ -56,4 +56,3 @@ CREATE TABLE  skills_users(
 );
 
 COMMIT;
->>>>>>> Stashed changes

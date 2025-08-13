@@ -11,4 +11,3 @@ router.post('/getUser', userControllers.userLogin);
 
 
 module.exports = router;
-

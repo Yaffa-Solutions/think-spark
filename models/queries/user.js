@@ -15,4 +15,3 @@ const getUser = (username, password) => {
 };
 
 module.exports = { insertUser, getUser };
-
