@@ -16,5 +16,6 @@ if (NODE_ENV === 'development') {
 
 app.port = process.env.PORT || 3000;
 app.database = DB_URL || 'like this';
+app.GEMINI_API_KEY = process.env.GEMINI_API_KEY || ' ';
 
 module.exports = { app };
