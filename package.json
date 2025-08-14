@@ -1,0 +1,37 @@
+{
+  "name": "think-spark",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "test:prod": "cross-env NODE_ENV=test  jest",
+    "db:migrate": "node database/migrations/create_database.js",
+    "db:seedData": "node database/migrations/seed_data.js",
+    "start": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Yaffa-Solutions/think-spark.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Yaffa-Solutions/think-spark/issues"
+  },
+  "homepage": "https://github.com/Yaffa-Solutions/think-spark#readme",
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "eslint": "^9.33.0",
+    "jest": "^30.0.5",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.1.4"
+  },
+  "dependencies": {
+    "env2": "^2.2.2",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}
