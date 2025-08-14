@@ -10,15 +10,13 @@ const getNotes = (req, res) => {
   getAllNotes()
     .then((result) => {
       if (result.rowCount === 0) {
-        return res
-          .status(200)
-          .json({
-            message: 'There are no notes , i cant found it',
-            Count: result.rowCount,
-          });
+        return res.status(200).json({
+          message: 'No notes found in the database.',
+          Count: result.rowCount,
+        });
       }
       res.status(200).json({
-        message: 'This is the list of notes ',
+        message: 'Notes retrieved successfully.',
         Notes: result.rows,
         CountNotes: result.rowCount,
       });
@@ -36,13 +34,15 @@ const postNote = (req, res) => {
     .then((result) => {
       if (result.rowCount === 0) {
         return res
-          .status(404)
-          .json({ message: 'The note was not added , i cant found it' });
+          .status(500)
+          .json({
+            message: 'Unable to add note. Topic with ID ${topic_id} not found.',
+          });
       }
 
       res
         .status(201)
-        .json({ message: 'the Note is added ', note: result.rows });
+        .json({ message: 'Note added successfully.', note: result.rows });
     })
     .catch((err) => {
       res.status(500).json({ message: err.message });
@@ -55,12 +55,14 @@ const deleteNotes = (req, res) => {
     .then((result) => {
       if (result.rowCount === 0) {
         return res
-          .status(404)
-          .json({ message: 'The note was not deleted , i cant found it' });
+          .status(500)
+          .json({
+            message: 'Unable to delete note. Note with ID ${id} not found.',
+          });
       }
       res
         .status(200)
-        .json({ message: 'the Note is deleted ', note: result.rows });
+        .json({ message: 'Note deleted successfully.', note: result.rows });
     })
     .catch((err) => {
       res.status(500).json({ message: err.message });
@@ -85,7 +87,7 @@ const EditNote = (req, res) => {
     .then((result) => {
       if (result.rowCount === 0) {
         return res
-          .status(404)
+          .status(500)
           .json({ message: 'The note was not updated , i cant found it' });
       }
       res
@@ -104,7 +106,7 @@ const getNotesTopicID = (req, res) => {
     .then((result) => {
       if (result.rowCount === 0) {
         return res
-          .status(404)
+          .status(500)
           .json({ message: `No notes found for topic_id ${topic_id} ` });
       }
       res

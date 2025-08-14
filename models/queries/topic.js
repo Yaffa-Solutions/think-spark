@@ -1,13 +1,5 @@
 const db = require('../../database/connection');
 
-// id
-// user_id
-// title
-// description
-// status
-// topic_type
-// created_at
-// updated_at
 const createTopic = (user_id, title, description, status, topic_type) => {
   return db
     .query(
@@ -30,7 +22,7 @@ const updateTopic = (id, title, description, status, topic_type) => {
       `UPDATE topics 
        SET title = $1, description = $2, status= $3, topic_type = $4, updated_at = NOW() 
        WHERE id = $5 RETURNING *`,
-      [title, description, status,topic_type, id]
+      [title, description, status, topic_type, id]
     )
     .then((result) => result.rows[0]);
 };
