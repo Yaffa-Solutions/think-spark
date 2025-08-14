@@ -8,109 +8,52 @@ const {
 
 const getNotes = (req, res , next) => {
   getAllNotes()
-    .then((result) => {
-      if (result.rowCount === 0) {
-       throw new Error( res.status(200).json({ message: 'There are no notes , i cant found it',Count: result.rowCount,}));
-      }
+    .then(({rows , rowCount}) => {     
       res.status(200).json({
         message: 'This is the list of notes',
-        Notes: result.rows,
-        CountNotes: result.rowCount,
+        data:{notes:rows},
+        count: rowCount,
       });
     })
     .catch((err) => next(err));
 };
 
-const postNote = (req, res ) => {
-  const { topic_id } = req.params;
-  const { title, description, context, status, note_type } = req.body;
-
-  addNote(topic_id, title, description, context, status, note_type)
-    .then((result) => {
-      if (result.rowCount === 0) {
-        return res
-          .status(404)
-          .json({ message: 'The note was not added , i cant found it' });
-      }
-
-      res
-        .status(201)
-        .json({ message: 'the Note is added', note: result.rows });
+const postNote = ({params:{id} , body}, res , next ) => {
+ addNote(id, body)
+    .then(({rows, rowCount}) => {
+     res.status(201).json({ message: 'the Note is added', data:{ note:rows} , count:rowCount });
     })
-    .catch((err) => {
-      res.status(500).json({ message: err.message });
-    });
+    .catch((err) => next(err));
 };
 
-const deleteNotes = (req, res) => {
-  const { id } = req.params;
+const deleteNotes = ({params:{id}}, res,next) => {
   deleteNote(id)
-    .then((result) => {
-      if (result.rowCount === 0) {
-        return res
-          .status(404)
-          .json({ message: 'The note was not deleted , i cant found it' });
+    .then(({rows , rowCount }) => {
+         if (rowCount === 0) {
+        throw new Error(res.status(404).json({ message: `The note was not delete , i cant found it ${id}` }));
       }
-      res
-        .status(200)
-        .json({ message: 'the Note is deleted', note: result.rows });
+      res.status(200).json({ message: 'the Note is deleted', data:{ note: rows} , count:rowCount });
     })
-    .catch((err) => {
-      res.status(500).json({ message: err.message });
-    });
+    .catch((err) =>next(err));
 };
 
-const EditNote = (req, res) => {
-  const { id } = req.params;
-  const { topic_id, title, description, context, status, note_type } = req.body;
-
-  const updated_at = new Date();
-  updateNote(
-    id,
-    topic_id,
-    title,
-    description,
-    context,
-    status,
-    note_type,
-    updated_at
-  )
-    .then((result) => {
-      if (result.rowCount === 0) {
-        return res
-          .status(404)
-          .json({ message: 'The note was not updated , i cant found it' });
+const EditNote = ({params:{id} , body}, res,next) => {
+  updateNote(id,body)
+    .then(({rowCount , rows}) => {
+      if (rowCount === 0) {
+        throw new Error(res.status(404).json({ message: 'The note was not updated , i cant found it' }));
       }
-      res
-        .status(200)
-        .json({ message: 'done the note is updated', note: result.rows });
+      res.status(200).json({ message: 'done the note is updated', data:{note:rows} , count:rowCount });
     })
-    .catch((err) => {
-      res.status(500).json({ message: err.message });
-    });
+    .catch((err) => next(err));
 };
 
-const getNotesTopicID = (req, res) => {
-  const { topic_id } = req.params;
-
+const getNotesTopicID = ({params:{topic_id}}, res,next) => {
   getNotesByTopicID(topic_id)
-    .then((result) => {
-      if (result.rowCount === 0) {
-        return res
-          .status(404)
-          .json({ message: `No notes found for topic_id ${topic_id} ` });
-      }
-      res
-        .status(200)
-        .json({
-          message: `This is the List of Notes in this  Topic_Id ${topic_id}`,
-          notes: result.rows,
-          Count:result.rowCount
-        });
+    .then(({rowCount ,rows}) => {
+      res.status(200).json({ message: `This is the List of Notes in this  Topic_Id ${topic_id}`, data: {notes:rows}, count:rowCount });
     })
-    .catch((err) => {
-      res.status(500).json({ message: err.message });
-    });
+    .catch((err) => next(err));
 };
 
 module.exports = { getNotes, postNote, deleteNotes, EditNote, getNotesTopicID };

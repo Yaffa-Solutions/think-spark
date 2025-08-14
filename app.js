@@ -8,6 +8,7 @@ const topicRoutes = require('./src/routers/topic');
 
 const routes = require('./src/routers/index');
 const { errorHandler } = require('./middleware/errrors');
+const { trimmer } = require('./middleware/trimmer');
 
 app.use(express.json());
 app.use(express.static(join(__dirname,"./public")));
