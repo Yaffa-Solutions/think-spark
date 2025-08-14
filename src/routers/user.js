@@ -1,10 +1,11 @@
+const express = require('express');
+const router = express.Router();
 
-const router = require('./index');
-const postUser = require('../controllers/user')
+const userControllers = require('../controllers/user');
+const { trimmer } = require('../../middleware/trimmer');
+const { validateDate } = require('../../middleware/validateDate');
 
-router.get('/users',(req, res)=>{
+router.post('/user', trimmer, validateDate, userControllers.postUser);
+router.post('/getUser', userControllers.userLogin);
 
-});
-
-
-router.post('/user',postUser);
+module.exports = router;

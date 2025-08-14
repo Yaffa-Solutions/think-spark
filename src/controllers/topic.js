@@ -1,4 +1,4 @@
-const { geminiApiKey } = require('../../config/config');
+const { app } = require('../../config/config');
 const topicQueries = require('../../models/queries/topic');
 
 const createTopic = (req, res) => {
@@ -8,7 +8,7 @@ const createTopic = (req, res) => {
     const prompt = `you are content writer explane me about this topics : ${title}`;
 
     fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${geminiApiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${app.geminiApiKey}`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -46,7 +46,7 @@ const getTopicsByUserId = (req, res) => {
   topicQueries
     .getTopicsByUserId(userId)
     .then((topics) => res.json(topics))
-    .catch((err) => res.status(500).json({ error: err.message }));
+    .catch((err) => res.status(500).json({ error: err }));
 };
 
 const updateTopic = (req, res) => {
