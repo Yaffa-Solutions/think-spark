@@ -6,29 +6,22 @@ const {
   getNotesByTopicID,
 } = require('../../models/queries/note');
 
-const getNotes = (req, res) => {
+const getNotes = (req, res , next) => {
   getAllNotes()
     .then((result) => {
       if (result.rowCount === 0) {
-        return res
-          .status(200)
-          .json({
-            message: 'There are no notes , i cant found it',
-            Count: result.rowCount,
-          });
+       throw new Error( res.status(200).json({ message: 'There are no notes , i cant found it',Count: result.rowCount,}));
       }
       res.status(200).json({
-        message: 'This is the list of notes ',
+        message: 'This is the list of notes',
         Notes: result.rows,
         CountNotes: result.rowCount,
       });
     })
-    .catch((err) => {
-      res.status(500).json({ message: err.message });
-    });
+    .catch((err) => next(err));
 };
 
-const postNote = (req, res) => {
+const postNote = (req, res ) => {
   const { topic_id } = req.params;
   const { title, description, context, status, note_type } = req.body;
 
@@ -42,7 +35,7 @@ const postNote = (req, res) => {
 
       res
         .status(201)
-        .json({ message: 'the Note is added ', note: result.rows });
+        .json({ message: 'the Note is added', note: result.rows });
     })
     .catch((err) => {
       res.status(500).json({ message: err.message });
@@ -60,7 +53,7 @@ const deleteNotes = (req, res) => {
       }
       res
         .status(200)
-        .json({ message: 'the Note is deleted ', note: result.rows });
+        .json({ message: 'the Note is deleted', note: result.rows });
     })
     .catch((err) => {
       res.status(500).json({ message: err.message });
@@ -90,7 +83,7 @@ const EditNote = (req, res) => {
       }
       res
         .status(200)
-        .json({ message: 'done the note is updated ', note: result.rows });
+        .json({ message: 'done the note is updated', note: result.rows });
     })
     .catch((err) => {
       res.status(500).json({ message: err.message });
@@ -110,8 +103,9 @@ const getNotesTopicID = (req, res) => {
       res
         .status(200)
         .json({
-          message: `This is the List of Notes in this  Topic_Id ${topic_id} `,
+          message: `This is the List of Notes in this  Topic_Id ${topic_id}`,
           notes: result.rows,
+          Count:result.rowCount
         });
     })
     .catch((err) => {

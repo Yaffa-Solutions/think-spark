@@ -4,6 +4,7 @@ const getAllNotes = () => {
   return dbConnection.query(`select * from notes`);
 };
 
+
 const getNoteByID = (id) => {
   return dbConnection.query(`select * from notes where id =$1 `, [id]);
 };

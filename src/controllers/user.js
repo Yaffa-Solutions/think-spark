@@ -4,7 +4,7 @@ const postUser = ({ body }, res, next) => {
   insertUser(body)
     .then(({ rows, rowCount }) => {
       if (!rowCount) {
-        return res.status(400).json({ message: 'User could not be added' });
+         throw new Error( res.status(400).json({ message: 'User could not be added' }));
       }
       const user = rows[0];
       const { password, ...rest } = user;
@@ -17,29 +17,22 @@ const postUser = ({ body }, res, next) => {
     .catch((err) => next(err));
 };
 
-const userLogin = (req, res) => {
-  //const { username, password } = req.body;
-  const username = req.body.username.trim();
-  const password = req.body.password.trim();
-  if (!username || !password) {
-    return res
-      .status(400)
-      .json({ message: 'Username and password are required' });
-  }
+const userLogin = ({body}, res , next) => {
 
-  getUser(username, password)
-    .then((result) => {
-      if (result.rowCount === 0) {
-        return res
-          .status(404)
-          .json({ message: 'Username or password is incorrect' });
+  getUser(body)
+    .then(({rows,rowCount}) => {
+      if (!rowCount) {
+         throw new Error( res.status(404).json({ message: 'Username or password is incorrect' , status:404 , success:false } ));
       }
+
+      const user=rows[0];
+      const {password , ...rest}=user;
       res.status(200).json({
         message: 'User exists',
-        user: { username },
+        data: {user:rest},
       });
     })
-    .catch((err) => res.status(404).json({ message: err.message }));
+    .catch((err) => next(err));
 };
 
 module.exports = { postUser, userLogin };

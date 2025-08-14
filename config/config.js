@@ -14,6 +14,7 @@ if (NODE_ENV === 'development') {
   throw new Error('No DataBase URL');
 }
 
+console.log(NODE_ENV);
 app.port = process.env.PORT || 3000;
 app.database = DB_URL || 'like this';
 

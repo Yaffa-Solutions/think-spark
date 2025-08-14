@@ -13,7 +13,7 @@ const insertUser = ({
   );
 };
 
-const getUser = (username, password) => {
+const getUser = ({username, password}) => {
   return dbConnection.query(
     `SELECT username, password FROM users WHERE username=$1 AND password=$2`,
     [username, password]
